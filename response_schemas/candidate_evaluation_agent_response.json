@@ -1,0 +1,49 @@
+{
+  "agent_name": "Candidate Evaluation Agent",
+  "agent_id": "699fea4243916312e1f047f0",
+  "description": "Conducts agentic chat-based screening assessments with candidates.",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "message": {"type": "string"},
+          "is_complete": {"type": "boolean"},
+          "screening_report": {
+            "type": "object",
+            "properties": {
+              "overall_score": {"type": "number"},
+              "competency_scores": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "competency": {"type": "string"},
+                    "score": {"type": "number"},
+                    "notes": {"type": "string"}
+                  },
+                  "required": ["competency", "score", "notes"],
+                  "additionalProperties": false
+                }
+              },
+              "strengths": {"type": "array", "items": {"type": "string"}},
+              "concerns": {"type": "array", "items": {"type": "string"}},
+              "evaluation_summary": {"type": "string"},
+              "recommendation": {"type": "string"}
+            },
+            "required": ["overall_score", "competency_scores", "strengths", "concerns", "evaluation_summary", "recommendation"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["message", "is_complete", "screening_report"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

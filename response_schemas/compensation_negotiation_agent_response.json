@@ -1,0 +1,38 @@
+{
+  "agent_name": "Compensation Negotiation Agent",
+  "agent_id": "699fea447bf6b8522023833f",
+  "description": "Manages salary negotiation conversations within defined budget constraints and market benchmarks.",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "message": {"type": "string"},
+          "negotiation_status": {"type": "string"},
+          "current_offer": {
+            "type": "object",
+            "properties": {
+              "base_salary": {"type": "string"},
+              "equity": {"type": "string"},
+              "signing_bonus": {"type": "string"},
+              "benefits": {"type": "array", "items": {"type": "string"}},
+              "total_compensation": {"type": "string"}
+            },
+            "required": ["base_salary", "equity", "signing_bonus", "benefits", "total_compensation"],
+            "additionalProperties": false
+          },
+          "market_data_reference": {"type": "string"},
+          "recommendation": {"type": "string"}
+        },
+        "required": ["message", "negotiation_status", "current_offer", "market_data_reference", "recommendation"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

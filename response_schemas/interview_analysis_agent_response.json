@@ -1,0 +1,42 @@
+{
+  "agent_name": "Interview Analysis Agent",
+  "agent_id": "699fea7060c6ee660b2b0c8a",
+  "description": "Analyzes interview transcripts/notes and compiles structured, unbiased evaluation reports.",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "overall_score": {"type": "number"},
+          "competency_scores": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "dimension": {"type": "string"},
+                "score": {"type": "number"},
+                "evidence": {"type": "string"}
+              },
+              "required": ["dimension", "score", "evidence"],
+              "additionalProperties": false
+            }
+          },
+          "strengths": {"type": "array", "items": {"type": "string"}},
+          "weaknesses": {"type": "array", "items": {"type": "string"}},
+          "red_flags": {"type": "array", "items": {"type": "string"}},
+          "evaluation_narrative": {"type": "string"},
+          "recommendation": {"type": "string"},
+          "recommendation_justification": {"type": "string"}
+        },
+        "required": ["overall_score", "competency_scores", "strengths", "weaknesses", "red_flags", "evaluation_narrative", "recommendation", "recommendation_justification"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

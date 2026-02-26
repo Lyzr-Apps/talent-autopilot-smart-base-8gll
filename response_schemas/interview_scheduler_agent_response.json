@@ -1,0 +1,50 @@
+{
+  "agent_name": "Interview Scheduler Agent",
+  "agent_id": "699fea602f2d2960b9e28559",
+  "description": "Automates interview scheduling by checking calendar availability, creating events, and sending confirmation emails.",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "status": {"type": "string"},
+          "message": {"type": "string"},
+          "scheduled_event": {
+            "type": "object",
+            "properties": {
+              "event_title": {"type": "string"},
+              "date": {"type": "string"},
+              "time": {"type": "string"},
+              "duration": {"type": "string"},
+              "attendees": {"type": "array", "items": {"type": "string"}},
+              "meeting_link": {"type": "string"},
+              "calendar_event_id": {"type": "string"}
+            },
+            "required": ["event_title", "date", "time", "duration", "attendees", "meeting_link", "calendar_event_id"],
+            "additionalProperties": false
+          },
+          "emails_sent": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "recipient": {"type": "string"},
+                "status": {"type": "string"}
+              },
+              "required": ["recipient", "status"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["status", "message", "scheduled_event", "emails_sent"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

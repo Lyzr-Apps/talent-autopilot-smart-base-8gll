@@ -1,0 +1,61 @@
+{
+  "agents": {
+    "Candidate Sourcing Agent": {
+      "agent_id": "699fea426a8736cf5c882869",
+      "node_id": "sourcing_agent",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "agent_type": "json",
+      "has_tools": false
+    },
+    "Candidate Matching Agent": {
+      "agent_id": "699fea422f2d2960b9e2854f",
+      "node_id": "matching_agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "agent_type": "json",
+      "has_tools": false
+    },
+    "Candidate Evaluation Agent": {
+      "agent_id": "699fea4243916312e1f047f0",
+      "node_id": "evaluation_agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "agent_type": "json",
+      "has_tools": false
+    },
+    "Interview Scheduler Agent": {
+      "agent_id": "699fea602f2d2960b9e28559",
+      "node_id": "scheduler_agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "agent_type": "json",
+      "has_tools": true,
+      "tools": ["googlecalendar", "gmail"]
+    },
+    "Interview Analysis Agent": {
+      "agent_id": "699fea7060c6ee660b2b0c8a",
+      "node_id": "analysis_agent",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5",
+      "agent_type": "json",
+      "has_tools": false
+    },
+    "Compensation Negotiation Agent": {
+      "agent_id": "699fea447bf6b8522023833f",
+      "node_id": "compensation_agent",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "agent_type": "json",
+      "has_tools": false
+    },
+    "Pipeline Status Agent": {
+      "agent_id": "699fea4410134bfe58ea5fa9",
+      "node_id": "pipeline_agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "agent_type": "json",
+      "has_tools": false
+    }
+  }
+}

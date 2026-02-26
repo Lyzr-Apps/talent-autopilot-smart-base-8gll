@@ -1,0 +1,42 @@
+{
+  "agent_name": "Candidate Matching Agent",
+  "agent_id": "699fea422f2d2960b9e2854f",
+  "description": "Performs semantic matching and AI-powered ranking of sourced candidates against job description requirements.",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "ranked_candidates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rank": {"type": "number"},
+                "name": {"type": "string"},
+                "fit_score": {"type": "number"},
+                "matching_skills": {"type": "array", "items": {"type": "string"}},
+                "missing_skills": {"type": "array", "items": {"type": "string"}},
+                "experience_alignment": {"type": "string"},
+                "match_reasoning": {"type": "string"},
+                "recommendation": {"type": "string"}
+              },
+              "required": ["rank", "name", "fit_score", "matching_skills", "missing_skills", "experience_alignment", "match_reasoning", "recommendation"],
+              "additionalProperties": false
+            }
+          },
+          "matching_summary": {"type": "string"},
+          "total_evaluated": {"type": "number"}
+        },
+        "required": ["ranked_candidates", "matching_summary", "total_evaluated"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

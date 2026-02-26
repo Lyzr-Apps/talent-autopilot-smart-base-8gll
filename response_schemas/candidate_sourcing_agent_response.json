@@ -1,0 +1,43 @@
+{
+  "agent_name": "Candidate Sourcing Agent",
+  "agent_id": "699fea426a8736cf5c882869",
+  "description": "Searches the web for candidate profiles across LinkedIn, Indeed, and job boards based on job description requirements.",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "candidates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {"type": "string"},
+                "current_title": {"type": "string"},
+                "current_company": {"type": "string"},
+                "skills": {"type": "array", "items": {"type": "string"}},
+                "experience_years": {"type": "number"},
+                "location": {"type": "string"},
+                "profile_summary": {"type": "string"},
+                "relevance_score": {"type": "number"},
+                "source": {"type": "string"}
+              },
+              "required": ["name", "current_title", "current_company", "skills", "experience_years", "location", "profile_summary", "relevance_score", "source"],
+              "additionalProperties": false
+            }
+          },
+          "search_summary": {"type": "string"},
+          "total_found": {"type": "number"}
+        },
+        "required": ["candidates", "search_summary", "total_found"],
+        "additionalProperties": false
+      }
+    }
+  }
+}
